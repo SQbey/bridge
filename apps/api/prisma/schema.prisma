@@ -1,0 +1,79 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  displayName  String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  connectedAccounts ConnectedAccount[]
+  apiKeys           ApiKey[]
+  webhookEndpoints  WebhookEndpoint[]
+}
+
+enum Provider {
+  DISCORD
+  GITHUB
+  GOOGLE
+  GITLAB
+  SLACK
+}
+
+model ConnectedAccount {
+  id           String   @id @default(uuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  provider     Provider
+  providerUserId String
+  providerUsername String
+  accessToken  String
+  refreshToken String?
+  scope        String?
+  expiresAt    DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@unique([userId, provider])
+}
+
+model ApiKey {
+  id         String   @id @default(uuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name       String
+  keyHash    String   @unique
+  lastUsedAt DateTime?
+  createdAt  DateTime @default(now())
+}
+
+model WebhookEndpoint {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  slug      String   @unique
+  createdAt DateTime @default(now())
+
+  events WebhookEvent[]
+}
+
+model WebhookEvent {
+  id          String          @id @default(uuid())
+  endpointId  String
+  endpoint    WebhookEndpoint @relation(fields: [endpointId], references: [id], onDelete: Cascade)
+  method      String
+  headers     Json
+  query       Json
+  body        Json?
+  responseStatus Int @default(200)
+  durationMs  Int @default(0)
+  createdAt   DateTime @default(now())
+}
