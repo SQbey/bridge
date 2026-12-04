@@ -4,6 +4,16 @@
 
 Built by **SQBEY**.
 
+![BRIDGE dashboard](docs/screenshots/screenshot-dashboard.jpg)
+
+<details>
+<summary>More screenshots</summary>
+
+![Landing page](docs/screenshots/screenshot-landing.jpg)
+![Connections page](docs/screenshots/screenshot-connections.jpg)
+
+</details>
+
 BRIDGE is an open-source, self-hostable platform for connecting your internet
 accounts, services and APIs from a single control center. This repository is
 the project's MVP: a real, working foundation — not a visual mockup. Every
