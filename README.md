@@ -2,17 +2,23 @@
 
 **Connect Everything. Automate Anything.**
 
-Built by **SQBEY**.
+<p>
+  <img alt="License" src="https://img.shields.io/badge/license-Apache%202.0-blue">
+  <img alt="Made by SQBEY" src="https://img.shields.io/badge/made%20by-SQBEY-8b5cf6">
+  <img alt="Status" src="https://img.shields.io/badge/status-MVP-orange">
+</p>
+
+### 🧩 Built by **SQBEY**
 
 ![BRIDGE dashboard](docs/screenshots/screenshot-dashboard.jpg)
 
-<details>
-<summary>More screenshots</summary>
+| Landing | Register |
+|---|---|
+| ![Landing page](docs/screenshots/screenshot-landing.jpg) | ![Register page](docs/screenshots/screenshot-register.jpg) |
 
-![Landing page](docs/screenshots/screenshot-landing.jpg)
-![Connections page](docs/screenshots/screenshot-connections.jpg)
-
-</details>
+| Login | Connections |
+|---|---|
+| ![Login page](docs/screenshots/screenshot-login.jpg) | ![Connections page](docs/screenshots/screenshot-connections.jpg) |
 
 BRIDGE is an open-source, self-hostable platform for connecting your internet
 accounts, services and APIs from a single control center. This repository is
@@ -103,4 +109,4 @@ and pull requests are welcome once this repository is pushed to GitHub.
 
 ## License
 
-Apache License 2.0 — see [LICENSE](LICENSE).
+Apache License 2.0, © 2026 **SQBEY** — see [LICENSE](LICENSE).
