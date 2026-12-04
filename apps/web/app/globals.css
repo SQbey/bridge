@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #05060a;
+  color: #e7e8f0;
+}
+
+.card {
+  background-color: #0b0d16;
+  border: 1px solid #1e2030;
+  border-radius: 1rem;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #4f8dfd, #8b5cf6);
+  color: white;
+  border-radius: 0.6rem;
+  font-weight: 600;
+  transition: opacity 0.15s ease;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-secondary {
+  background-color: #11131f;
+  border: 1px solid #1e2030;
+  border-radius: 0.6rem;
+  transition: border-color 0.15s ease;
+}
+
+.btn-secondary:hover {
+  border-color: #4f8dfd;
+}
+
+.input-field {
+  background-color: #0b0d16;
+  border: 1px solid #1e2030;
+  border-radius: 0.6rem;
+  padding: 0.6rem 0.9rem;
+  color: #e7e8f0;
+  outline: none;
+}
+
+.input-field:focus {
+  border-color: #8b5cf6;
+}
